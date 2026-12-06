@@ -28,8 +28,13 @@ def main():
         with open(target, "w", encoding="utf-8") as f:
             f.write(text)
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
+        target = "entry.txt"
+        with open(target, "w", encoding="utf-8") as f:
             f.write(text)
+
+    # Verify the round-trip: what was written is exactly the joke.
+    with open(target, "r", encoding="utf-8") as f:
+        assert f.read() == text, "entry.txt content mismatch"
 
 
 if __name__ == "__main__":
